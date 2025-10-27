@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shefat Call</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <div v-if="!name">
+      <h2>Enter your name</h2>
+      <input v-model="tempName" placeholder="Your name">
+      <button @click="join">Join</button>
+    </div>
+
+    <div v-else>
+      <h2>Welcome, {{ name }}</h2>
+      <h3>Online Users</h3>
+      <ul>
+        <li v-for="(username, id) in users" v-if="id !== socketId">
+          {{ username }}
+          <button @click="callUser(id)">Call</button>
+        </li>
+      </ul>
+
+      <div v-if="incomingCall">
+        <p>{{ incomingCall.name }} is calling...</p>
+        <button @click="acceptCall">Accept</button>
+      </div>
+    </div>
+
+    <audio ref="remoteAudio" autoplay></audio>
+  </div>
+
+  <script src="/js/main.js?v=3"></script>
+</body>
+</html>
